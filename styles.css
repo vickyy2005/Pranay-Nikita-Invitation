@@ -449,12 +449,12 @@ body.gate-open {
   line-height: 1.2;
 }
 
-.single-action {
+.action-row.single-action {
   display: grid;
   grid-template-columns: 1fr;
 }
 
-.contact-actions {
+.action-row.contact-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.65rem;
