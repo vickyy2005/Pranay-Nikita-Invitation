@@ -11,6 +11,27 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- 1-Tap Opening Cover (Unlocks unmuted video + song from 0:00 on every browser) -->
+  <div class="invite-gate" id="invite-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <div class="gate-crest">
+        <img src="assets/heart_joined.png" alt="Pranay and Nikita childhood puzzle heart" class="gate-heart-img" />
+      </div>
+      <p class="gate-kicker">Wedding Reception Invitation</p>
+      <h2 class="gate-names" id="gate-title">
+        <span class="heart-ico" aria-hidden="true">❤</span>
+        <span>Pranay &amp; Nikita</span>
+        <span class="heart-ico" aria-hidden="true">❤</span>
+      </h2>
+      <p class="gate-date">27 December 2026</p>
+      <button type="button" class="btn btn-primary gate-open-btn" id="open-invite-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Open Invitation
+      </button>
+      <p class="gate-hint">Tap to play video &amp; music</p>
+    </div>
+  </div>
+
   <main class="page-wrap">
     <!-- 1. PURE 9:16 VIDEO ONLY (No frame, no overlays, no text) -->
     <section class="video-hero" id="top-video">
@@ -18,7 +39,6 @@
         id="invite-video"
         class="pure-video"
         src="WhatsApp Video 2026-12-02 at 8.08.45 PM.mp4"
-        autoplay
         loop
         playsinline
         preload="auto"

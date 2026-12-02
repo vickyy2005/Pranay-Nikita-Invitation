@@ -40,9 +40,115 @@ body {
   line-height: 1.6;
 }
 
+body.gate-open {
+  overflow: hidden;
+}
+
 .container {
   width: min(980px, 92vw);
   margin: 0 auto;
+}
+
+/* =========================================================
+   0. 1-Tap Opening Invitation Cover
+   ========================================================= */
+.invite-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(circle at 50% 30%, rgba(255, 250, 240, 0.85) 0%, rgba(239, 229, 214, 0.92) 60%),
+    url('assets/parchment_tile.png');
+  background-repeat: repeat;
+  background-size: auto, 296px 296px;
+  cursor: pointer;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.invite-gate.opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gate-card {
+  width: min(410px, 92vw);
+  padding: 2.2rem 1.6rem 2rem;
+  text-align: center;
+  border-radius: 26px;
+  background: linear-gradient(165deg, rgba(255, 252, 247, 0.97) 0%, rgba(248, 237, 220, 0.94) 100%);
+  border: 1.5px solid rgba(198, 150, 68, 0.65);
+  box-shadow:
+    inset 0 0 0 6px rgba(255, 250, 242, 0.72),
+    inset 0 0 0 7px rgba(198, 150, 68, 0.26),
+    0 24px 60px rgba(52, 34, 20, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gate-crest {
+  margin-bottom: 1rem;
+}
+
+.gate-heart-img {
+  width: min(175px, 46vw);
+  height: auto;
+  filter: drop-shadow(0 12px 22px rgba(72, 42, 18, 0.2));
+}
+
+.gate-kicker {
+  margin: 0 0 0.25rem;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.gate-names {
+  margin: 0.15rem 0 0.35rem;
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2rem, 7vw, 2.75rem);
+  line-height: 1.15;
+  color: var(--crimson-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+.gate-date {
+  margin: 0 0 1.45rem;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.gate-open-btn {
+  padding: 0.9rem 1.85rem;
+  font-size: 0.98rem;
+  box-shadow: 0 12px 26px rgba(184, 29, 36, 0.3);
+  animation: gentlePulseBtn 2s ease-in-out infinite;
+}
+
+.gate-hint {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+@keyframes gentlePulseBtn {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
 }
 
 /* =========================================================

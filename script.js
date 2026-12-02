@@ -16,50 +16,49 @@
     }, 2500);
   }
 
-  // 1. Pure 9:16 Video + Song Autoplay
+  // 1. 1-Tap Opening Gate -> Pure 9:16 Video with Song from 0:00
+  const gate = document.getElementById('invite-gate');
+  const openBtn = document.getElementById('open-invite-btn');
   const video = document.getElementById('invite-video');
-  if (video) {
-    let justUnmutedByGesture = false;
 
-    function unlockAudioOnGesture() {
-      if (!video.muted) return;
+  if (gate) {
+    document.body.classList.add('gate-open');
+  }
+
+  let hasOpened = false;
+  function openInvitation() {
+    if (hasOpened) return;
+    hasOpened = true;
+
+    if (video) {
+      video.currentTime = 0;
       video.muted = false;
       video.volume = 1;
-      justUnmutedByGesture = true;
-      setTimeout(() => {
-        justUnmutedByGesture = false;
-      }, 150);
-      if (video.paused) video.play().catch(() => {});
-      removeGestureListeners();
-    }
-
-    const gestureEvents = ['pointerdown', 'touchstart', 'keydown', 'click'];
-    function removeGestureListeners() {
-      gestureEvents.forEach((evt) =>
-        document.removeEventListener(evt, unlockAudioOnGesture, true)
-      );
-    }
-
-    // Attempt immediate unmuted autoplay (plays song right away where browser permits)
-    video.muted = false;
-    video.volume = 1;
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        // Browser blocked unmuted autoplay before first interaction: start muted video & unmute on any interaction anywhere
+      video.play().catch(() => {
+        // Fallback just in case a strict WebView blocks audio on first attempt
         video.muted = true;
         video.play().catch(() => {});
-        gestureEvents.forEach((evt) =>
-          document.addEventListener(evt, unlockAudioOnGesture, { capture: true, passive: true })
-        );
       });
     }
 
-    // Clicking the video toggles play/pause once audio is active
+    document.body.classList.remove('gate-open');
+    if (gate) {
+      gate.classList.add('opened');
+    }
+  }
+
+  gate?.addEventListener('click', openInvitation);
+  openBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openInvitation();
+  });
+
+  if (video) {
     video.addEventListener('click', () => {
-      if (justUnmutedByGesture) return;
       if (video.muted) {
-        unlockAudioOnGesture();
+        video.muted = false;
+        video.volume = 1;
+        if (video.paused) video.play().catch(() => {});
         return;
       }
       if (video.paused) {
