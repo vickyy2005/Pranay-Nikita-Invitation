@@ -105,7 +105,7 @@
       'DTSTART:20261227T133000Z',
       'DTEND:20261227T180000Z',
       'SUMMARY:Wedding Reception of Pranay & Nikita',
-      'DESCRIPTION:Save the Date for the Wedding Reception of Pranay & Nikita. Contact: 9860158591',
+      'DESCRIPTION:Save the Date for the Wedding Reception of Pranay & Nikita. Contact: 7066728219',
       'LOCATION:Royal Weddings, Beside Mohammad Ali Petrol Pump, N.H. No. 7, Kamptee Road, Nagpur - 441002',
       'END:VEVENT',
       'END:VCALENDAR'
