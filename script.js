@@ -1,0 +1,119 @@
+/* =========================================================
+   Pranay & Nikita — Pure 9:16 Video + Details Below
+   ========================================================= */
+
+(() => {
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove('show');
+    }, 2500);
+  }
+
+  // 1. Pure 9:16 Video Autoplay + Tap to Unmute/Toggle Play
+  const video = document.getElementById('invite-video');
+  if (video) {
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        video.muted = true;
+        video.play().catch(() => {});
+      });
+    }
+
+    // First tap unmutes sound without adding any overlay UI on the video; subsequent taps toggle pause/play
+    video.addEventListener('click', () => {
+      if (video.muted) {
+        video.muted = false;
+        video.volume = 1;
+        if (video.paused) video.play().catch(() => {});
+        showToast('Sound on');
+      } else if (video.paused) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }
+
+  // 2. Live Countdown to 27 December 2026 (7:00 PM IST)
+  const targetDate = new Date('2026-12-27T19:00:00+05:30').getTime();
+  const elDays = document.getElementById('cd-days');
+  const elHours = document.getElementById('cd-hours');
+  const elMins = document.getElementById('cd-mins');
+  const elSecs = document.getElementById('cd-secs');
+
+  function updateCountdown() {
+    const diff = targetDate - Date.now();
+    if (diff <= 0) {
+      if (elDays) elDays.textContent = '00';
+      if (elHours) elHours.textContent = '00';
+      if (elMins) elMins.textContent = '00';
+      if (elSecs) elSecs.textContent = '00';
+      return;
+    }
+    if (elDays) elDays.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+    if (elHours) elHours.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+    if (elMins) elMins.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+    if (elSecs) elSecs.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // 3. Save to Calendar (.ics)
+  document.getElementById('add-calendar-btn')?.addEventListener('click', () => {
+    const icsContent = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Pranay & Nikita//Wedding Reception//EN',
+      'BEGIN:VEVENT',
+      'UID:pranay-nikita-reception-20261227@wedding',
+      'DTSTAMP:20261202T143000Z',
+      'DTSTART:20261227T133000Z',
+      'DTEND:20261227T180000Z',
+      'SUMMARY:Wedding Reception of Pranay & Nikita',
+      'DESCRIPTION:Save the Date for the Wedding Reception of Pranay & Nikita. Contact: 7757984666',
+      'LOCATION:Royal Weddings, Beside Mohammad Ali Petrol Pump, N.H. No. 7, Kamptee Road, Nagpur - 441002',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Pranay-Nikita-Wedding-Reception.ics';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('Calendar invite downloaded!');
+  });
+
+  // 4. Copy Address & Phone
+  async function copyText(text, successMsg) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(successMsg);
+    } catch {
+      showToast(text);
+    }
+  }
+
+  document.getElementById('copy-address-btn')?.addEventListener('click', () => {
+    copyText(
+      'Royal Weddings, Beside Mohammad Ali Petrol Pump, N.H. No. 7, Kamptee Road, Nagpur - 441002',
+      'Venue address copied!'
+    );
+  });
+
+  document.getElementById('copy-phone-btn')?.addEventListener('click', () => {
+    copyText('7757984666', 'Phone number 7757984666 copied!');
+  });
+})();
