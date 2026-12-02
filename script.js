@@ -105,7 +105,7 @@
       'DTSTART:20261227T133000Z',
       'DTEND:20261227T180000Z',
       'SUMMARY:Wedding Reception of Pranay & Nikita',
-      'DESCRIPTION:Save the Date for the Wedding Reception of Pranay & Nikita. Contact: 7757984666',
+      'DESCRIPTION:Save the Date for the Wedding Reception of Pranay & Nikita. Contact: 9860158591',
       'LOCATION:Royal Weddings, Beside Mohammad Ali Petrol Pump, N.H. No. 7, Kamptee Road, Nagpur - 441002',
       'END:VEVENT',
       'END:VCALENDAR'
@@ -121,26 +121,5 @@
     a.remove();
     URL.revokeObjectURL(url);
     showToast('Calendar invite downloaded!');
-  });
-
-  // 4. Copy Address & Phone
-  async function copyText(text, successMsg) {
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast(successMsg);
-    } catch {
-      showToast(text);
-    }
-  }
-
-  document.getElementById('copy-address-btn')?.addEventListener('click', () => {
-    copyText(
-      'Royal Weddings, Beside Mohammad Ali Petrol Pump, N.H. No. 7, Kamptee Road, Nagpur - 441002',
-      'Venue address copied!'
-    );
-  });
-
-  document.getElementById('copy-phone-btn')?.addEventListener('click', () => {
-    copyText('7757984666', 'Phone number 7757984666 copied!');
   });
 })();
