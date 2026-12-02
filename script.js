@@ -122,4 +122,16 @@
     URL.revokeObjectURL(url);
     showToast('Calendar invite downloaded!');
   });
+
+  // 4. Basic Content Deterrents (context menu, selection, drag, copy, print/save shortcuts)
+  ['contextmenu', 'dragstart', 'selectstart', 'copy', 'cut'].forEach((evt) => {
+    document.addEventListener(evt, (e) => e.preventDefault());
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const key = e.key ? e.key.toLowerCase() : '';
+    if ((e.ctrlKey || e.metaKey) && ['s', 'p', 'u', 'c'].includes(key)) {
+      e.preventDefault();
+    }
+  });
 })();
